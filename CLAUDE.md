@@ -1,5 +1,5 @@
 Chat tone — length, fragments, where prose is wanted — lives in the active output
-style, not here. Two styles exist: `~/.claude/output-styles/ste-brief.md` (English,
+style, not here. The styles are `~/.claude/output-styles/ste-brief.md` (English,
 Simplified Technical English, ASCII diagrams) and
 `~/.claude/output-styles/kurz-und-einfach.md` (German). Switch with `/config`.
 
@@ -15,7 +15,7 @@ does. Prefer deleting a comment over shortening it.
 
 Most of the workflow's spine is user-invoke-only (`disable-model-invocation: true`) and never
 appears in your skill list. Absence from that list is not evidence a skill is missing — check
-`~/.claude/plugins/cache/mattpocock/mattpocock-skills/*/skills/**/SKILL.md` before saying so.
+`~/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/*/skills/**/SKILL.md` before saying so.
 
 Main flow: `/grill-with-docs` → `/to-spec` → `/to-tickets` → `/implement`, one ticket per context
 window, cleared between. `/implement` drives `/tdd` at the agreed seams, then `/code-review`, then
@@ -31,7 +31,7 @@ checkboxes ticked and the suite counts of its last run in its last line, so a la
 reads them instead of running the suites again.
 
 You can invoke: tdd, code-review, prototype, research, domain-modeling, codebase-design,
-diagnosing-bugs, grilling, resolving-merge-conflicts, reuse-and-trim.
+diagnosing-bugs, grilling, reuse-and-trim.
 I must type: ask-matt, implement, to-spec, to-tickets, grill-with-docs, wayfinder, triage, handoff,
 improve-codebase-architecture, grill-me, teach.
 Propose these by name when they're the right step.
