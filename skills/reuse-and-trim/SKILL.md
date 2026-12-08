@@ -13,13 +13,19 @@ The diff is the range the review used. Without one, the merge-base with the defa
 
 ## Pass 1 — reuse
 
+Pass 1 is about code the repo **already has**. Two copies that only this diff introduces are not a
+reuse finding; extract them only when the extraction passes the bar of step 3.
+
 1. **Inventory the diff's inventions.** Every function, component, hook, type, constant, class
    string and markup block the diff introduces. One list, nothing left off it.
 2. **Search the repo for each entry.** Shared packages first, then the app, then the neighbours of
    the file it sits in. Search for the behaviour, since the repo's version carries another name.
    Read what you find — a near-match with the wrong shape stays a near-match.
 3. **Give every entry a verdict**: replaced by what, or kept for which reason. A verdict of kept
-   names the property the existing code lacks.
+   names the property the existing code lacks. A verdict of replaced names what a reader gains at
+   the call site: fewer lines to read, a name for a rule, one place instead of two. A replacement
+   that only removes duplication, and makes the reader jump elsewhere to see what the code does,
+   is a kept.
 4. **Check the home of every shared export the diff adds, or whose consumer it removes.** Count
    its consumers at the tip, by the boundary the repo's rules name (deployable, service, package).
    Below two: verdict *moved home* into the one consumer, or *deleted* with none. The pass is done
