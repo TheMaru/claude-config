@@ -96,11 +96,13 @@ if [ -n "$week_reset" ]; then
   since=$(date -r $((week_reset - 604800)) +%Y%m%d)
   cost_file="$cache_dir/cost-$since"
   lock="$cache_dir/cost.lock"
+  # A killed job never reaches its trap, and its lock would block every later refresh.
+  [ -d "$lock" ] && [ $((now - $(stat -f %m "$lock"))) -gt 600 ] && rmdir "$lock" 2>/dev/null
   if { [ ! -f "$cost_file" ] || [ $(( $(date +%s) - $(stat -f %m "$cost_file") )) -gt 300 ]; } && mkdir "$lock" 2>/dev/null; then
     (
+      trap 'rmdir "$lock" 2>/dev/null' EXIT
       cost=$(cd "$cache_dir" && bun x ccusage@latest daily --since "$since" --json 2>/dev/null | jq -r '.totals.totalCost // empty')
       [ -n "$cost" ] && printf '%s' "$cost" > "$cost_file"
-      rmdir "$lock"
     ) >/dev/null 2>&1 &
   fi
   [ -f "$cost_file" ] && printf '%s%s~$%.0f/7d%s' "$sep" "$dim" "$(cat "$cost_file")" "$reset"
